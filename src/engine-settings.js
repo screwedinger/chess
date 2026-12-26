@@ -1,0 +1,8 @@
+export const DEFAULTS={threads:2,hash:32,multiPV:3,limit:'time',time:1000,depth:18,nodes:250000,auto:false,arrows:true,coords:true,orientation:'auto',theme:'lavender'};
+export const PRESETS={quick:{multiPV:2,time:300,limit:'time'},balanced:{multiPV:3,time:1000,limit:'time'},deep:{multiPV:3,time:5000,limit:'time'}};
+const clamp=(n,min,max,d)=>Number.isFinite(Number(n))?Math.max(min,Math.min(max,Math.round(Number(n)))):d;
+export function normalizeSettings(raw={},maxThreads=8){return {...DEFAULTS,...raw,threads:clamp(raw.threads,1,Math.max(1,Math.min(maxThreads,16)),2),hash:clamp(raw.hash,8,256,32),multiPV:clamp(raw.multiPV,1,5,3),limit:['time','depth','nodes'].includes(raw.limit)?raw.limit:'time',time:clamp(raw.time,100,60000,1000),depth:clamp(raw.depth,5,35,18),nodes:clamp(raw.nodes,1000,5000000,250000),theme:['lavender','slate','wood','green'].includes(raw.theme)?raw.theme:'lavender'};}
+export function searchCommand(s){return s.limit==='depth'?'go depth '+s.depth:s.limit==='nodes'?'go nodes '+s.nodes:'go movetime '+s.time}
+export function engineChoice(settings,isolated=globalThis.crossOriginIsolated&&typeof SharedArrayBuffer!=='undefined'){return {threads:isolated?settings.threads:1,multi:!!isolated&&settings.threads>1};}
+export function engineOptions(s,actualThreads){return ['setoption name Threads value '+actualThreads,'setoption name Hash value '+s.hash,'setoption name MultiPV value '+s.multiPV];}
+export function perPositionLabel(s){return s.limit==='time'?(s.time/1000)+' s / position':s.limit==='depth'?'Depth '+s.depth:(s.nodes/1000).toLocaleString()+'k nodes / position';}

@@ -1,0 +1,19 @@
+{
+  "name": "chesslab",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "test": "node --test",
+    "predev": "node scripts/copy-engine.mjs",
+    "prebuild": "node scripts/copy-engine.mjs"
+  },
+  "dependencies": {
+    "chess.js": "^1.4.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "stockfish": "19.0.2",
+    "vite": "^6.3.5"
+  }
+}

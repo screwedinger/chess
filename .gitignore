@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.env
+worker/assets.generated.js
+
+public/engine/stockfish-19-lite*

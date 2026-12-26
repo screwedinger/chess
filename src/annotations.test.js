@@ -1,0 +1,3 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {parse,validatedLine} from './chesslib.js';import {demoPgn} from './demo.js';
+test('synthetic demo imports legal alternatives',()=>{const g=parse(demoPgn);assert.equal(g.moves.length,7);assert.equal(g.annotations.details[6].alternative.san[0],'g6');assert.equal(g.annotations.details[6].classification,'Blunder');});
+test('nested variation is ignored when extracting main line evaluations',()=>{const g=parse('[Result "1-0"]\n\n1. e4 {[%eval 0.2]} e5 {[%eval 0.1]} (1... c5 {[%eval -2]} (1... d5) 2. Nf3) 2. Qh5 {[%eval -0.5]} 1-0');assert.equal(g.annotations.results[2].cp,10);assert.equal(g.annotations.results[3].cp,-50);assert.equal(g.annotations.details[2].alternative.san[0],'c5')});
